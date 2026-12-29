@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Premium Trial Link</title>
+<meta name="claude:search" content="A four-step unlock page by @applextt that leads to YouTube's official Premium page, where eligible new members may get a free trial. Paste a post link, follow, like and repost, then open the link.">
+<style>
+/* layout: one centered card, one step at a time */
+:root{--bg:#f3f4f8;--card:#fff;--fg:#171a26;--mute:#5d6377;--line:#d9dce6;--accent:#4a45d1;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1018;--card:#181b27;--fg:#eef0f8;--mute:#9ba1b8;--line:#2d3244;--accent:#8c88ff;--on:#0e1018;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1018;--card:#181b27;--fg:#eef0f8;--mute:#9ba1b8;--line:#2d3244;--accent:#8c88ff;--on:#0e1018;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;padding:32px 16px}
+main{max-width:420px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 22px;text-align:center}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:8px 0}
+p{margin:0 0 16px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0 14px}
+.bar i{height:5px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--accent)}
+input,.btn{width:100%;font:inherit;border-radius:999px;padding:13px 18px;margin-bottom:12px}
+input{border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.btn{display:block;border:1px solid var(--accent);background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+small{display:block;color:var(--mute);margin-top:12px;font-size:12px}
+#err{color:var(--fg);font-size:14px;min-height:1.5em;margin:0 0 8px}
+</style>
+<main>
+<h1>YouTube Premium Free Trial</h1>
+<p>For eligible new members · by @applextt</p>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<small id="count" style="margin:0"></small>
+
+<section data-s="1">
+<h2>Paste a post link</h2>
+<p>Copy any post link from @applextt and paste it below.</p>
+<form id="f" novalidate>
+<input id="url" type="url" aria-label="Post link" placeholder="https://x.com/applextt/status/...">
+<div id="err" role="alert"></div>
+<button class="btn">Continue →</button>
+</form>
+<a class="btn ghost" href="https://x.com/applextt" target="_blank" rel="noopener">Open @applextt</a>
+</section>
+
+<section data-s="2" hidden>
+<h2>Follow @applextt</h2>
+<p>Follow on X, then come back here.</p>
+<a class="btn go" href="https://x.com/intent/follow?screen_name=applextt" target="_blank" rel="noopener">Follow on X</a>
+<button class="btn ghost done" disabled>I've followed</button>
+</section>
+
+<section data-s="3" hidden>
+<h2>Like and repost</h2>
+<p>Like and repost any post from @applextt.</p>
+<a class="btn go" href="https://x.com/applextt" target="_blank" rel="noopener">Open posts</a>
+<button class="btn ghost done" disabled>I've liked and reposted</button>
+</section>
+
+<section data-s="4" hidden>
+<h2>Your link is ready</h2>
+<p>Check the trial length and price on YouTube before you start. A payment method may be needed, and you are charged after the trial unless you cancel.</p>
+<a class="btn" href="https://www.youtube.com/premium" target="_blank" rel="noopener">Open YouTube's official page →</a>
+</section>
+
+<small>Not affiliated with YouTube or Google. Any trial is YouTube's own offer and is also available without these steps.</small>
+</main>
+<script>
+var bars=document.querySelectorAll('.bar i');
+function show(n){
+  document.querySelectorAll('section').forEach(function(s){s.hidden=+s.dataset.s!==n});
+  bars.forEach(function(b,i){b.className=i<n?'on':''});
+  document.getElementById('count').textContent='Step '+n+' of 4';
+}
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\/applextt\/status\/\d+/i.test(document.getElementById('url').value.trim());
+  document.getElementById('err').textContent=ok?'':'Paste a post link from @applextt.';
+  if(ok)show(2);
+});
+document.querySelectorAll('section').forEach(function(s){
+  var go=s.querySelector('.go'),done=s.querySelector('.done');
+  if(!go)return;
+  go.addEventListener('click',function(){done.disabled=false});
+  done.addEventListener('click',function(){show(+s.dataset.s+1)});
+});
+show(1);
+</script>
+</html>
